@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOPUP-EXE | Diamond Top-Up Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #ffffff;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+    h1 {
+      color: #38bdf8;
+      letter-spacing: 1px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    input, select {
+      background: #334155;
+      color: #ffffff;
+    }
+    button {
+      background-color: #22c55e;
+      color: #000000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #16a34a;
+    }
+    .msg {
+      margin-top: 15px;
+      padding: 12px;
+      background: #064e3b;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>⚡ TOPUP-EXE</h1>
+    <p>দ্রুত এবং নিরাপদে ডায়মন্ড টপ-আপ করুন</p>
+
+    <label>আপনার Player UID দিন:</label>
+    <input type="text" id="uid" placeholder="যেমন: 1234567890" />
+
+    <label>প্যাকেজ সিলেক্ট করুন:</label>
+    <select id="package">
+      <option value="115 Diamond - ৳85">115 Diamond - ৳85</option>
+      <option value="240 Diamond - ৳170">240 Diamond - ৳170</option>
+      <option value="505 Diamond - ৳350">505 Diamond - ৳350</option>
+      <option value="Weekly Membership - ৳160">Weekly Membership - ৳160</option>
+    </select>
+
+    <label>পেমেন্ট মাধ্যম সিলেক্ট করুন:</label>
+    <select id="payment">
+      <option value="bKash">bKash</option>
+      <option value="Nagad">Nagad</option>
+      <option value="Rocket">Rocket</option>
+    </select>
+
+    <button onclick="submitOrder()">অর্ডার কনফার্ম করুন</button>
+
+    <div class="msg" id="resultBox"></div>
+  </div>
+
+  <script>
+    function submitOrder() {
+      const uid = document.getElementById("uid").value.trim();
+      const pkg = document.getElementById("package").value;
+      const pay = document.getElementById("payment").value;
+      const box = document.getElementById("resultBox");
+
+      if (!uid) {
+        alert("দয়া করে আপনার Player UID লিখুন!");
+        return;
+      }
+
+      box.style.display = "block";
+      box.innerHTML = `✅ <b>TOPUP-EXE</b>-এ আপনার রিকোয়েস্ট তৈরি হয়েছে!<br>UID: <b>${uid}</b><br>প্যাকেজ: <b>${pkg}</b><br>পেমেন্ট: <b>${pay}</b>`;
+    }
+  </script>
+
+</body>
+</html>
